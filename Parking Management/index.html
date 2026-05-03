@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Parking System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>🚗 Parking Management System</h1>
+
+<form action="/add" method="post">
+    <input type="text" name="vehicle" placeholder="Vehicle Number" required>
+    <input type="number" name="slot" placeholder="Slot Number" required>
+    <button type="submit">Add Vehicle</button>
+</form>
+
+<h2>Parked Vehicles</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Vehicle</th>
+        <th>Slot</th>
+        <th>Action</th>
+    </tr>
+
+    {% for v in vehicles %}
+    <tr>
+        <td>{{ v[0] }}</td>
+        <td>{{ v[1] }}</td>
+        <td>{{ v[4] }}</td>
+        <td><a href="/exit/{{ v[0] }}">Exit</a></td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
